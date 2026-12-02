@@ -5,7 +5,17 @@ import type { ArticleSection } from '../data/articles';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 
-function SectionBlock({ section }: { section: ArticleSection }) {
+// Ringkas referensi menjadi bentuk sitasi pendek, mis. "Newman dkk. (2019)"
+function shortCitation(ref: string) {
+  const year = ref.match(/\((\d{4}|n\.d\.)[a-z]?\)/)?.[0] ?? '';
+  const head = ref.split(/\(\d{4}/)[0].trim().replace(/[.,\s]+$/, '');
+  const first = head.split(/,| & /)[0].trim();
+  const multi = /,.*(&|,.*,)/.test(head) && /[A-Z]\.,/.test(head);
+  const name = first.length > 60 ? first.slice(0, 57) + '…' : first;
+  return `${name}${multi ? ' dkk.' : ''} ${year}`.trim();
+}
+
+function SectionBlock({ section, source }: { section: ArticleSection; source?: string }) {
   switch (section.type) {
     case 'heading':
       return (
@@ -23,6 +33,9 @@ function SectionBlock({ section }: { section: ArticleSection }) {
       return (
         <p className="text-gray-600 leading-relaxed mb-4">
           {section.text}
+          {source && (
+            <span className="block mt-1 text-xs italic text-gray-400">Sumber: {source}</span>
+          )}
         </p>
       );
     case 'list':
@@ -232,9 +245,17 @@ export default function ArticleDetail() {
 
             {/* Article sections */}
             <div className="prose-content">
-              {article.content.map((section, i) => (
-                <SectionBlock key={i} section={section} />
-              ))}
+              {(() => {
+                const refs = article.content.find((c) => c.type === 'sources')?.items ?? [];
+                let n = 0;
+                return article.content.map((section, i) => {
+                  const source =
+                    section.type === 'paragraph' && refs.length
+                      ? shortCitation(refs[n++ % refs.length])
+                      : undefined;
+                  return <SectionBlock key={i} section={section} source={source} />;
+                });
+              })()}
             </div>
 
             {/* Share */}

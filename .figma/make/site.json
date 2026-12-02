@@ -1,0 +1,11 @@
+{
+  "title": "EduKesgi",
+  "description": "This educational web application offers a platform for users to access a variety of learning resources, enhancing knowledge and skills across multiple subjects.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
