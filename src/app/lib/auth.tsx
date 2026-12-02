@@ -37,6 +37,10 @@ const friendly = (msg: string) => {
   if (/already registered|already been registered/i.test(msg)) return 'Email sudah terdaftar. Silakan masuk.';
   if (/Email not confirmed/i.test(msg)) return 'Email belum dikonfirmasi. Cek kotak masuk email Anda.';
   if (/provider is not enabled|Unsupported provider/i.test(msg)) return 'Login Google belum diaktifkan di Supabase (Authentication > Providers > Google).';
+  if (/rate limit|too many/i.test(msg)) return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
+  if (/Password should be|at least 6/i.test(msg)) return 'Kata sandi minimal 6 karakter.';
+  if (/valid email|invalid.*email/i.test(msg)) return 'Format email tidak valid.';
+  if (/signups? (not allowed|are disabled)/i.test(msg)) return 'Pendaftaran email dinonaktifkan di Supabase (Authentication > Providers > Email).';
   if (/Failed to fetch|NetworkError/i.test(msg)) return 'Tidak dapat terhubung ke Supabase. Periksa koneksi dan kunci proyek.';
   return msg;
 };
@@ -131,23 +135,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw new Error(friendly(error.message));
       // email sudah terdaftar (Supabase mengembalikan user tanpa identities)
       if (data.user && data.user.identities && data.user.identities.length === 0) throw new Error('Email sudah terdaftar. Silakan masuk.');
-      return { needsConfirm: !data.session };
+      if (data.session) return { needsConfirm: false };
+      // Jika konfirmasi email dimatikan, masuk otomatis; jika tidak, minta pengguna cek email
+      const { error: e2 } = await supabase.auth.signInWithPassword({ email: f.email.trim().toLowerCase(), password: f.password });
+      return { needsConfirm: !!e2 };
     },
     loginGoogle: async () => {
       guard();
-      const { data, error } = await supabase.auth.signInWithOAuth({
+      // Redirect di tab yang sama; setelah Google, Supabase kembali ke domain tempat situs dibuka.
+      const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin + '/login', skipBrowserRedirect: true, queryParams: { prompt: 'select_account' } },
+        options: { redirectTo: window.location.origin + '/login', queryParams: { prompt: 'select_account' } },
       });
       if (error) throw new Error(friendly(error.message));
-      if (!data?.url) throw new Error('Gagal memulai login Google.');
-      // Google menolak dibuka di dalam iframe (preview), jadi pakai jendela popup.
-      const w = 500, h = 640;
-      const pop = window.open(data.url, 'google-login', `width=${w},height=${h},left=${Math.max(0, (window.screen.width - w) / 2)},top=${Math.max(0, (window.screen.height - h) / 2)}`);
-      if (!pop) {
-        // popup diblokir: buka di jendela utama (atau jendela paling atas)
-        try { (window.top || window).location.href = data.url; } catch { window.location.href = data.url; }
-      }
     },
     logout: async () => {
       await supabase.auth.signOut();

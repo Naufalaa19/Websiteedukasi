@@ -1,12 +1,18 @@
 import type { Article, ArticleSection } from './articles';
 
 // Foto klinis asli dari Wikimedia Commons (lisensi terbuka: CC0 / CC BY / CC BY-SA / Public Domain)
-const wm = (file: string, w = 1000) =>
+const wm = (file: string, w = 1000) => file.startsWith('/') ? file :
   `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${w}`;
 
-type Pic = { f: string; alt: string; cap: string };
+type Pic = { f: string; alt: string; cap: string; local?: boolean };
 
 const P: Record<string, Pic> = {
+  toothTeach: { f: 'Toothbrush_teaching_1.jpg', alt: 'Petugas kesehatan mengajarkan cara menyikat gigi', cap: 'Peragaan langsung cara menyikat gigi yang benar kepada anak.' },
+  teething: { f: 'Teething.jpg', alt: 'Gusi bayi saat gigi akan tumbuh', cap: 'Gusi bayi tampak kemerahan dan bengkak saat gigi susu akan erupsi (teething).' },
+  foodTeeth: { f: '/img/nutrisi.png', local: true, alt: 'Makanan sehat untuk gigi: apel, wortel, brokoli, keju, susu, kacang', cap: 'Makanan bergizi seperti buah dan sayur renyah, keju, susu, dan kacang menyehatkan gigi.' },
+  pregnantDentist: { f: '/img/ibu-hamil.png', local: true, alt: 'Ibu hamil diperiksa dokter gigi', cap: 'Ibu hamil tetap aman memeriksakan gigi ke dokter gigi, idealnya pada trimester kedua.' },
+  sensitiveIce: { f: '/img/sensitif.png', local: true, alt: 'Wanita ngilu saat makan es krim', cap: 'Gigi sensitif terasa ngilu saat terkena makanan atau minuman dingin.' },
+  schoolBrush: { f: '/img/sekolah.png', local: true, alt: 'Anak sekolah menyikat gigi bersama', cap: 'Menyikat gigi bersama di sekolah membentuk kebiasaan sehat sejak dini.' },
   calcAnterior: { f: 'MandibularAnteriorCalculus.JPG', alt: 'Karang gigi pada sisi dalam gigi depan bawah', cap: 'Kondisi klinis: karang gigi (kalkulus) menumpuk di sisi lidah gigi depan rahang bawah.' },
   calc3: { f: 'Calculus-3.jpg', alt: 'Karang gigi kuning kecokelatan', cap: 'Karang gigi yang sudah mengeras berwarna kuning–cokelat di leher gigi dan tepi gusi.' },
   calcDental: { f: 'Dental_Calculus.jpg', alt: 'Kalkulus gigi', cap: 'Endapan kalkulus supragingiva tebal. Hanya bisa dilepas dengan scaling oleh dokter gigi.' },
@@ -53,28 +59,28 @@ const plans: Record<string, Plan> = {
   'karang-gigi': { hero: 'calcAnterior', extra: ['calc3', 'calcDental', 'plaqueAfter', 'scalerUse'] },
   'karies-gigi': { hero: 'cariesMolar', extra: ['cariesCavity', 'caries4', 'caries1', 'sealant'] },
   gingivitis: { hero: 'gingivitis', extra: ['gingBefore', 'gingAfter', 'gingBA2', 'plaqueAfter'] },
-  'gigi-sensitif': { hero: 'recession', extra: ['cariesCavity', 'caries4', 'fluorosis'] },
+  'gigi-sensitif': { hero: 'sensitiveIce', extra: ['recession', 'cariesCavity'] },
   periodontitis: { hero: 'perioSevere', extra: ['paro1', 'perio01', 'migration', 'abscess'] },
   'scaling-gigi': { hero: 'scaling', extra: ['calc3', 'scalerUse', 'gingBA3', 'gingAfter'] },
   'gigi-anak': { hero: 'girlSmile', extra: ['bottle', 'cariesCavity', 'dentistKid', 'sealant', 'childBrush'] },
-  'bau-mulut': { hero: 'tongue', extra: ['tonsil', 'tongueClean', 'plaqueAfter', 'calcDental'] },
+  'bau-mulut': { hero: 'tongue', extra: ['tonsil', 'tongueClean'] },
   sariawan: { hero: 'aphthous', extra: ['aphthous2', 'aphthousLip', 'aphthousLabial'] },
-  'nutrisi-gigi': { hero: 'cariesCavity', extra: ['caries4', 'bottle', 'fluorosis'] },
-  'teknik-sikat-gigi': { hero: 'plaqueAfter', extra: ['plaqueTab', 'gingBefore', 'childBrush', 'gingAfter'] },
+  'nutrisi-gigi': { hero: 'foodTeeth', extra: ['caries4', 'fluorosis'] },
+  'teknik-sikat-gigi': { hero: 'toothTeach', extra: ['childBrush'] },
   'gigi-bayi': { hero: 'babyBrush', extra: ['bottle', 'girlSmile', 'dentistKid'] },
   'karies-botol': { hero: 'bottle', extra: ['caries1', 'cariesCavity', 'pedDentist'] },
   'kunjungan-pertama-dokter': { hero: 'dentistKid', extra: ['pedDentist', 'clinic', 'sealant'] },
-  'ibu-hamil-gigi': { hero: 'gingBefore', extra: ['gingBA2', 'clinic', 'calc3'] },
-  'tumbuh-gigi-anak': { hero: 'girlSmile', extra: ['childBrush', 'sealant', 'bottle'] },
-  'gigi-anak-sekolah': { hero: 'cariesMolar', extra: ['sealant', 'childBrush', 'pedDentist', 'plaqueAfter'] },
-  'nutrisi-gigi-anak': { hero: 'bottle', extra: ['caries4', 'fluorosis', 'childBrush'] },
+  'ibu-hamil-gigi': { hero: 'pregnantDentist', extra: ['gingBefore', 'gingBA2', 'clinic'] },
+  'tumbuh-gigi-anak': { hero: 'teething', extra: ['girlSmile', 'childBrush', 'sealant'] },
+  'gigi-anak-sekolah': { hero: 'schoolBrush', extra: ['cariesMolar', 'sealant', 'childBrush'] },
+  'nutrisi-gigi-anak': { hero: 'foodTeeth', extra: ['caries4', 'childBrush'] },
 };
 
 const toSection = (p: Pic): ArticleSection => ({
   type: 'image',
   imageUrl: wm(p.f),
   imageAlt: p.alt,
-  imageCaption: `${p.cap} (Foto: Wikimedia Commons, lisensi terbuka)`,
+  imageCaption: p.local ? p.cap : `${p.cap} (Foto: Wikimedia Commons, lisensi terbuka)`,
 });
 
 export function enrichArticles(list: Article[]): Article[] {

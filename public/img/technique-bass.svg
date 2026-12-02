@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Arial, Helvetica, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fdfa"/><stop offset="1" stop-color="#ccfbf1"/></linearGradient>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker></defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<text x="400" y="52" text-anchor="middle" font-size="30" font-weight="700" fill="#134e4a">Teknik Modified Bass</text>
+<text x="400" y="82" text-anchor="middle" font-size="17" fill="#0f766e">Bulu sikat 45° ke arah garis gusi (sulkus) + getaran kecil</text>
+<g>
+<path d="M340,330 C330,250 338,190 365,175 C390,165 410,165 435,175 C462,190 470,250 460,330 Z" fill="#fffdf5" stroke="#9ca3af" stroke-width="3"/>
+<path d="M352,330 C356,390 370,440 388,470 C396,480 404,480 412,470 C430,440 444,390 448,330 Z" fill="#f5e6c8" stroke="#9ca3af" stroke-width="3"/>
+<path d="M200,300 Q310,296 338,318 L352,330 C356,390 370,440 388,470 L200,470 Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+<path d="M600,300 Q490,296 462,318 L448,330 C444,390 430,440 412,470 L600,470 Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+<text x="400" y="255" text-anchor="middle" font-size="14" fill="#6b7280">mahkota</text>
+<text x="400" y="420" text-anchor="middle" font-size="14" fill="#6b7280">akar</text>
+<text x="265" y="395" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">gusi</text></g><g transform="translate(342,300) rotate(45)"><line x1="-34" y1="-26" x2="0" y2="-26" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><line x1="-34" y1="-18" x2="0" y2="-18" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><line x1="-34" y1="-10" x2="0" y2="-10" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><line x1="-34" y1="-2" x2="0" y2="-2" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><line x1="-34" y1="6" x2="0" y2="6" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><line x1="-34" y1="14" x2="0" y2="14" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><line x1="-34" y1="22" x2="0" y2="22" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+<rect x="-52" y="-32" width="20" height="64" rx="8" fill="#0d9488"/><rect x="-170" y="-8" width="120" height="16" rx="8" fill="#14b8a6"/></g>
+<path d="M292,238 l16,16 M300,230 l16,16" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/><text x="150" y="262" font-size="14" fill="#e11d48" font-weight="700">getar</text>
+<text x="560" y="150" font-size="17" fill="#134e4a" font-weight="700">Sudut 45° ke garis gusi</text>
+<text x="560" y="176" font-size="15" fill="#134e4a">Bulu sikat masuk ±1 mm ke</text>
+<text x="560" y="196" font-size="15" fill="#134e4a">sulkus, getar maju-mundur</text>
+<text x="560" y="216" font-size="15" fill="#134e4a">10–15 kali, lalu sapu ke mahkota.</text>
+<path d="M552,230 L452,300" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

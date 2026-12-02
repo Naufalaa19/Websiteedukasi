@@ -7,9 +7,8 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const { user, logout } = useAuth();
-  const isHome = location.pathname === '/';
 
-  const homeHref = (hash: string) => isHome ? hash : `/${hash}`;
+  const homeHref = (hash: string) => `/${hash}`;
 
   const navLinks = [
     { label: 'Beranda', href: homeHref('#beranda'), isRoute: false },
@@ -59,13 +58,13 @@ export function Header() {
                   {link.label}
                 </Link>
               ) : (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   className="text-gray-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm transition-colors hover:bg-teal-50"
                 >
                   {link.label}
-                </a>
+                </Link>
               )
             )}
           </nav>
@@ -79,12 +78,12 @@ export function Header() {
                 <button onClick={logout} title="Keluar" aria-label="Keluar" className="w-7 h-7 rounded-full text-teal-700 hover:bg-white flex items-center justify-center"><LogOut size={14} /></button>
               </div>
             )}
-            <a
-              href={homeHref('#kontak')}
+            <Link
+              to={homeHref('#kontak')}
               className="bg-teal-600 text-white px-5 py-2 rounded-full text-sm hover:bg-teal-700 transition-colors"
             >
               Konsultasi Gratis
-            </a>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -117,14 +116,14 @@ export function Header() {
                   {link.label}
                 </Link>
               ) : (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   onClick={() => setIsMenuOpen(false)}
                   className="block text-gray-600 hover:text-teal-600 hover:bg-teal-50 px-3 py-2 rounded-md text-sm transition-colors"
                 >
                   {link.label}
-                </a>
+                </Link>
               )
             )}
             {user && (
@@ -132,12 +131,13 @@ export function Header() {
                 <span className="truncate">Masuk sebagai <b>{user.name}</b></span><span className="flex items-center gap-1 shrink-0"><LogOut size={14} />Keluar</span>
               </button>
             )}
-            <a
-              href={homeHref('#kontak')}
+            <Link
+              to={homeHref('#kontak')}
+              onClick={() => setIsMenuOpen(false)}
               className="block bg-teal-600 text-white px-4 py-2 rounded-full text-sm text-center mt-3 hover:bg-teal-700 transition-colors"
             >
               Konsultasi Gratis
-            </a>
+            </Link>
           </div>
         </div>
       )}

@@ -211,11 +211,11 @@ export default function ArticleDetail() {
           <div className="lg:col-span-2">
             {/* Back button */}
             <Link
-              to="/"
+              to="/#materi"
               className="inline-flex items-center gap-2 text-teal-600 hover:text-teal-700 text-sm mb-6 group"
             >
               <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-              Kembali ke Beranda
+              Kembali ke Daftar Materi
             </Link>
 
             {/* Meta info */}
